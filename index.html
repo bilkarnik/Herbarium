@@ -1,240 +1,97 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Хербариум</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root{--bg:#FAFBFB;--ink:#334155;--green:#1B4332;--teal:#2A9D8F;--line:#d5dddb;--card:#fff;--tint:#e8f3f0;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-        @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1714;--ink:#c9d3d1;--green:#9fd3b8;--teal:#4cc2b2;--line:#27413a;--card:#13211d;--tint:#193029;color-scheme:dark}}
-        :root[data-theme="dark"]{--bg:#0e1714;--ink:#c9d3d1;--green:#9fd3b8;--teal:#4cc2b2;--line:#27413a;--card:#13211d;--tint:#193029;color-scheme:dark}
-        *{box-sizing:border-box}
-        html{scroll-padding-top:env(safe-area-inset-top,0px)}
-        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
-        body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
-        header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-        .bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
-        .brand{font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--green);text-decoration:none}
-        nav{display:flex;gap:2px 20px;flex:1;flex-wrap:wrap}
-        nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
-        nav a.on{color:var(--green);border-color:var(--teal);font-weight:600}
-        a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-        .lang button{font:600 12px Inter,sans-serif;border:1px solid var(--line);background:none;color:var(--ink);padding:5px 10px;cursor:pointer}
-        .lang button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
-        main{max-width:1080px;margin:auto;padding:48px 20px 72px}
-        h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--green);font-weight:600;line-height:1.02;margin:0}
-        h1{font-size:clamp(52px,11vw,112px);letter-spacing:-.015em}
-        h2{font-size:clamp(32px,5vw,46px);margin:64px 0 22px}
-        h3{font-size:30px}
-        .lat{font:italic 500 20px "Cormorant Garamond",Georgia,serif;color:var(--teal);margin:2px 0 14px}
-        .lead{font-size:18px;max-width:34em;margin:22px 0 30px}
-        .btn{display:inline-block;background:var(--green);color:var(--bg);padding:12px 24px;text-decoration:none;font-weight:600;font-size:14px}
-        .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center}
-        .plate{border:1px solid var(--line);background:var(--card);padding:26px 26px 14px;text-align:center;color:var(--green)}
-        .plate svg{width:100%;max-height:310px}
-        .plate p{margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px;font:italic 500 18px "Cormorant Garamond",Georgia,serif}
-        .mono{font:600 110px/1.1 "Cormorant Garamond",Georgia,serif;padding:30px 0}
-        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-        .card{border:1px solid var(--line);background:var(--card);padding:20px}
-        .meta{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;font-size:13px;color:var(--teal);font-weight:600}
-        dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14px;margin:0 0 14px}
-        dt{color:var(--teal);font-weight:600}
-        dd{margin:0}
-        .card p:last-child{font-size:14px;margin:0}
-        input{width:100%;max-width:480px;padding:12px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:8px 0 28px}
-        .cal{overflow-x:auto}
-        table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}
-        th,td{border:1px solid var(--line);padding:8px 4px;text-align:center}
-        th:first-child,td:first-child{text-align:left;padding-left:10px;white-space:nowrap}
-        td.on{background:var(--teal);color:var(--bg);font-size:9px}
-        th.now{background:var(--tint);color:var(--green)}
-        td.now{box-shadow:inset 0 0 0 2px var(--green)}
-        .big{font:500 clamp(24px,4vw,38px) "Cormorant Garamond",Georgia,serif;color:var(--green);word-break:break-all}
-        footer{border-top:1px solid var(--line);padding:26px 20px;max-width:1080px;margin:auto;font-size:13px}
-        footer p{margin:0 0 4px}
-        .row{display:grid;grid-template-columns:1fr 2fr;gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}.row h3{font-size:26px}.row p{margin:0}
-        .hl{border-color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}.sub{font-size:14px;margin:6px 0 0}
-        .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;margin:24px 0}.form label{font-size:13px;font-weight:600;color:var(--teal)}.form input{margin:4px 0 0;max-width:none;color:var(--ink);font-weight:400}
-        .months{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:24px}.months label{font-size:14px}.months input{width:auto;margin:0 5px 0 0}
-        textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0}
-        ol{padding-left:20px;max-width:40em}
-        .card ul,.card ol{padding-left:18px;margin:0 0 12px;font-size:14px}.card li{margin:3px 0}.k{font-size:13px;font-weight:600;color:var(--teal);margin:12px 0 4px}
-        .form textarea{margin:4px 0 0;width:100%;font:14px/1.5 Inter,sans-serif;color:var(--ink)}
-        @media(max-width:720px){.hero{grid-template-columns:1fr;gap:28px}.plate{max-width:280px}.row{grid-template-columns:1fr}}
-    </style>
-<link rel="icon" href="icon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хербариум и Botanarium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Пътищата към сайтовете са в двата href по-долу: herbarium/index.html и botany_site/index.html */
+:root{color-scheme:light dark;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;background:#1B4332}
+.split{display:flex;min-height:100vh;min-height:100svh}
+.door{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(72px,9vw,96px) clamp(28px,5vw,64px) calc(clamp(32px,5vw,56px) + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);text-decoration:none;transition:flex-grow .35s ease}
+.door:hover,.door:focus-visible{flex-grow:1.2}
+.door:focus-visible{outline:3px solid var(--accent);outline-offset:-8px}
+.herb{--bg:#FAFBFB;--ink:#334155;--head:#1B4332;--accent:#2A9D8F;--line:#d5dddb;--card:#fff;font-family:Inter,system-ui,sans-serif}
+.bot{--bg:#F2EBDD;--ink:#28372B;--head:#28372B;--accent:#465B3B;--line:#D4C8A8;--card:#F8F4EA;font-family:"DM Sans",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){
+ .herb{--bg:#0e1714;--ink:#c9d3d1;--head:#9fd3b8;--accent:#4cc2b2;--line:#27413a;--card:#13211d}
+ .bot{--bg:#1F2B22;--ink:#EAE3D0;--head:#F2EBDD;--accent:#B9C5A6;--line:#3C4E3F;--card:#28372B}
+}
+.art{color:var(--head)}
+.herb .art{width:min(100%,250px);border:1px solid var(--line);background:var(--card);padding:22px 22px 14px;text-align:center}
+.herb .art svg{display:block;width:100%;max-height:260px}
+.herb .art p{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font:italic 500 18px "Cormorant Garamond",Georgia,serif}
+.bot .art svg{display:block;width:150px;height:auto}
+h2{margin:0;color:var(--head);font-weight:600;line-height:.98}
+.herb h2{font:600 clamp(54px,9vw,112px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em}
+.bot h2{font:600 clamp(48px,8vw,100px)/1 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.about{margin:20px 0 10px;max-width:26em;font-size:18px;line-height:1.55}
+.parts{margin:0 0 30px;max-width:30em;font-size:14px;color:var(--accent)}
+.cta{display:inline-block;padding-bottom:5px;border-bottom:2px solid var(--accent);color:var(--head);font-weight:600;font-size:15px;transition:padding .2s ease}
+.door:hover .cta,.door:focus-visible .cta{padding-right:20px}
+.lang{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%);display:flex;border-radius:99px;overflow:hidden;background:#1B4332;box-shadow:0 0 0 2px #FAFBFB}
+.lang button{border:0;background:none;color:#F2EBDD;font:600 12px Inter,sans-serif;letter-spacing:.06em;padding:8px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#F2EBDD;color:#1B4332}
+.lang button:focus-visible{outline:2px solid #2A9D8F;outline-offset:-3px}
+@media(max-width:800px){
+ .split{flex-direction:column}
+ .door{gap:32px;padding-top:80px;min-height:50svh}
+ .bot{padding-top:56px}
+ .herb .art{width:200px}
+ .bot .art svg{width:110px}
+}
+@media(prefers-reduced-motion:reduce){.door,.cta{transition:none}}
+</style>
 </head>
 <body>
-<header><div class="bar">
-    <a class="brand" href="#home" id="brand"></a><nav id="nav"></nav>
-    <div class="lang"><button data-l="bg">БГ</button> <button data-l="en">EN</button></div>
-</div></header>
-<main id="app"></main>
-<footer id="foot"></footer>
-<script src="herbs.js"></script>
-<script src="preps.js"></script>
+<div class="lang" role="group" aria-label="Език / Language"><button type="button" data-l="bg" aria-pressed="true">БГ</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+
+<main class="split">
+
+  <a class="door herb" href="herbarium/index.html">
+    <div class="art">
+      <svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#2A9D8F" fill-opacity=".16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M100 252C98 190 104 120 100 30"/><path d="M100 205C70 205 48 188 40 160C70 160 94 176 100 205Z"/><path d="M100 175C130 175 152 158 160 130C130 130 106 146 100 175Z"/><path d="M100 135C74 133 56 118 50 94C76 96 96 110 100 135Z"/><path d="M100 100C124 98 140 84 146 62C122 64 104 76 100 100Z"/><path d="M100 60C88 48 90 28 100 12C110 28 112 48 100 60Z"/></g></svg>
+      <p>Mentha × piperita L.</p>
+    </div>
+    <div>
+      <h2 data-bg="Хербариум" data-en="Herbarium">Хербариум</h2>
+      <p class="about" data-bg="Каталог на лечебни растения и фармакогностични суровини, с латински названия, съставки и календар на беритбата." data-en="A catalogue of medicinal plants and pharmacognostic drugs, with Latin names, constituents and a harvest calendar.">Каталог на лечебни растения и фармакогностични суровини, с латински названия, съставки и календар на беритбата.</p>
+      <p class="parts" data-bg="Билки, сезонен календар, правене, хербарии, експерименти" data-en="Herbs, seasonal calendar, preparation methods, herbaria, experiments">Билки, сезонен календар, правене, хербарии, експерименти</p>
+      <span class="cta" data-bg="Влез в Хербариума" data-en="Enter the Herbarium">Влез в Хербариума</span>
+    </div>
+  </a>
+
+  <a class="door bot" href="botany_site/index.html">
+    <div class="art">
+      <svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#879477" fill-opacity=".35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M100 252C92 200 112 150 100 70"/><ellipse cx="70" cy="200" rx="34" ry="13" transform="rotate(-30 70 200)"/><ellipse cx="132" cy="168" rx="34" ry="13" transform="rotate(30 132 168)"/><ellipse cx="72" cy="132" rx="30" ry="12" transform="rotate(-35 72 132)"/><ellipse cx="128" cy="102" rx="28" ry="11" transform="rotate(32 128 102)"/><circle cx="100" cy="52" r="16"/><path fill="none" d="M100 36V20M88 44L76 34M112 44L124 34"/></g></svg>
+    </div>
+    <div>
+      <h2>Botanarium</h2>
+      <p class="about" data-bg="Ботанически справочник: растения, опити и знания на едно място, от систематиката и строежа до отглеждането." data-en="A botanical reference: plants, experiments and knowledge in one place, from taxonomy and structure to cultivation.">Ботанически справочник: растения, опити и знания на едно място, от систематиката и строежа до отглеждането.</p>
+      <p class="parts" data-bg="База растения, статии, отглеждане, експерименти" data-en="Plant database, articles, cultivation, experiments">База растения, статии, отглеждане, експерименти</p>
+      <span class="cta" data-bg="Влез в Botanarium" data-en="Enter Botanarium">Влез в Botanarium</span>
+    </div>
+  </a>
+
+</main>
+
 <script>
-    /* =====================================================================
-       ✎ РЕДАКТИРАЙТЕ ТУК / EDIT HERE
-       Билки: herbs.js  |  Правене: preps.js  |  Експерименти: experiments.js
-       В този файл са личните данни (SITE) и текстовете на сайта (I).
-       ===================================================================== */
-    const SITE={
-        email:"bilkarnik.contact@gmail.com",
-        social:[{name:"Instagram",url:"https://instagram.com/"}],
-        person:{bg:"Якуб Златанов",en:"Yaqub Zlatanov"},
-        role:{bg:"Студент по фармация, Софийски университет „Св. Климент Охридски“",en:"Pharmacy student, Sofia University “St. Kliment Ohridski”"},
-        bio:{
-            bg:["Хербариум е личен проект, в който събирам и подреждам знания за лекарствените растения и техните суровини — от латинското название и използваната част до активните съставки и времето за беритба.","Целта е да бъде ясен и полезен справочник по фармакогнозия."],
-            en:["Herbarium is a personal project where I collect and organise knowledge about medicinal plants and their drugs — from the Latin name and the part used to the active constituents and harvest time.","The aim is a clear, useful pharmacognosy reference."]},
-        dirs:[
-            {bg:{t:"Фармакогнозия",d:"Основно направление"},en:{t:"Pharmacognosy",d:"Main focus"}},
-            {bg:{t:"Козметична технология",d:"Правене на козметика"},en:{t:"Cosmetic technology",d:"Making cosmetics"}},
-            {bg:{t:"Фармацевтична технология",d:"Лекарствени форми — мехлеми, балсами и други"},en:{t:"Pharmaceutical technology",d:"Dosage forms — ointments, balms and more"}}],
-        make:[
-            {bg:{t:"Водни растителни извлеци",d:"Изследване на разтворимостта на растителните компоненти."},en:{t:"Aqueous plant extracts",d:"Studying the solubility of plant constituents."}},
-            {bg:{t:"Глицеринови извлеци",d:"Изучаване на свойствата на глицеринова екстракционна среда."},en:{t:"Glycerin extracts",d:"Studying the properties of glycerin as an extraction medium."}},
-            {bg:{t:"Растителни прахове",d:"Подготовка и характеризиране на суровини."},en:{t:"Herbal powders",d:"Preparing and characterising raw materials."}},
-            {bg:{t:"Кремове и емулсии",d:"Крем за ръце и тяло, билков крем, хидратиращи емулсии, кремове с глицерин и растителни екстракти."},en:{t:"Creams and emulsions",d:"Hand and body cream, herbal cream, moisturising emulsions, creams with glycerin and plant extracts."}},
-            {bg:{t:"Екстракти и тинктури",d:"Водни извлеци, глицеринови извлеци, маслени мацерати."},en:{t:"Extracts and tinctures",d:"Aqueous extracts, glycerin extracts, oil macerates."}},
-            {bg:{t:"Балсами и мехлеми",d:"Балсам с пчелен восък, маслени билкови балсами."},en:{t:"Balms and ointments",d:"Beeswax balm, herbal oil balms."}},
-            {bg:{t:"Други форми",d:"Течни сапунени форми, козметични гелове, глицеринови разтвори."},en:{t:"Other forms",d:"Liquid soap forms, cosmetic gels, glycerin solutions."}},
-            {bg:{t:"Водни разтвори и ароматни продукти",d:"Ароматизирани водни разтвори (eau de parfum, eau de toilette, parfum), глицеринови смеси, прости козметични смеси."},en:{t:"Aqueous solutions and fragrance products",d:"Aromatised aqueous solutions (eau de parfum, eau de toilette, parfum), glycerin mixtures, simple cosmetic mixtures."}}]
-    };
-    const HERBS=window.HERBARIUM_HERBS||[];   // данните са в herbs.js
-
-    const PREPS=window.HERBARIUM_PREPS||[];   // данните са в preps.js
-    const I={
-        bg:{home:"Начало",herbs:"Билки",seasonal:"Сезонни",about:"За мен",contact:"Свържете се",
-            lead:"Личен каталог на лечебни растения и фармакогностични суровини — с латински названия, съставки и календар на беритбата.",
-            browse:"Разгледай билките",now:"В сезон сега",feat:"Избрани билки",
-            drug:"Дрога",part:"Част",compounds:"Съставки",season:"Беритба",
-            search:"Търси по име или латинско название",none:"Няма намерени билки. Опитайте с друга дума.",count:"билки в каталога",searchMake:"Търси методика по име, билка или съставка",noneMake:"Няма намерени методики. Опитайте с друга дума.",
-            calH:"Календар на беритбата",calP:"Месеците, в които се събира всяка суровина. Текущият месец е очертан.",noneNow:"Този месец няма билки в сезон.",
-            contactP:"Имате въпрос или предложение за нова билки или нещо друго? Пишете ми.",write:"Пишете ми на имейл",follow:"Профили",
-            foot:"Съдържанието е с образователна цел и не замества съвет от лекар или фармацевт.",
-            canH:"Какво мога да правя",canP:"Лабораторията ми е насочена към три направления и обхваща следните работи.",
-            add:"Добави билка или правене",addP:"Помощник за добавяне на нови билки и цветя в каталога — без да пишете код.",
-            s1:"Попълнете полетата и отметнете месеците на беритба. Образецът се показва на живо най-отдолу.",s2:"Натиснете „Копирай кода“.",
-            s3:"Изпратете ми копирания код в чата с думите „Добави тази билка“. Ако редактирате файла сами, поставете кода в списъка в herbs.js, преди затварящата скоба ].",
-            rm:"За премахване или промяна: напишете ми например „Махни Мента“ или „Смени сезона на Лайка“ — или изтрийте целия блок на билката във файла.",
-            mons:"Месеци на беритба",code:"Готов код",copy:"Копирай кода",copied:"Копирано",prev:"Преглед",use:"Използва се за",
-            make:"Правене",makeOf:"Правене на",makeP:"Стъпка по стъпка: как се приготвят препарати от дрогите в каталога.",needK:"Необходимо",stepsK:"Стъпки",
-            prepNote:"Методиките са примерни и с учебна цел. Спазвайте лабораторните правила и носете предпазни очила.",
-            addMake:"Добави правене",addMakeP:"Попълнете полетата за нова методика — всяка съставка и всяка стъпка на нов ред. Готовият код добавете в списъка в preps.js или ми го пратете с „Добави това правене“."},
-        en:{home:"Home",herbs:"Herbs",seasonal:"Seasonal",about:"About me",contact:"Contact",
-            lead:"A personal catalogue of medicinal plants and pharmacognostic drugs — with Latin names, constituents and a harvest calendar.",
-            browse:"Browse herbs",now:"In season now",feat:"Featured herbs",
-            drug:"Drug",part:"Part used",compounds:"Constituents",season:"Harvest",
-            search:"Search by name or Latin name",none:"No herbs found. Try another word.",count:"herbs in the catalogue",searchMake:"Search methods by name, herb or ingredient",noneMake:"No methods found. Try another word.",
-            calH:"Harvest calendar",calP:"The months in which each drug is collected. The current month is outlined.",noneNow:"Nothing is in season this month.",
-            contactP:"Have a question or a suggestion for a new herb or something else? Write to me.",write:"Email me",follow:"Profiles",
-            foot:"Content is for educational purposes and does not replace advice from a doctor or pharmacist.",
-            canH:"What I can make",canP:"My lab covers three focus areas and the following kinds of work.",
-            add:"Add a herb or a making",addP:"A helper for adding new herbs and flowers to the catalogue — no coding needed.",
-            s1:"Fill in the fields and tick the harvest months. The specimen appears live at the bottom.",s2:"Press “Copy code”.",
-            s3:"Send me the copied code in the chat with the words “Add this herb”. If you edit the file yourself, paste the code into the list in herbs.js, before the closing bracket ].",
-            rm:"To remove or change one: tell me, for example, “Remove Peppermint” or “Change the season of Chamomile” — or delete the herb’s whole block in the file.",
-            mons:"Harvest months",code:"Ready code",copy:"Copy code",copied:"Copied",prev:"Preview",use:"Used for",
-            make:"Making",makeOf:"Making",makeP:"Step by step: how to prepare herbs from the drugs in the catalogue.",needK:"You need",stepsK:"Steps",
-            prepNote:"The methods are examples for study purposes. Follow lab rules and wear safety glasses.",
-            addMake:"Add a preparation",addMakeP:"Fill in the fields for a new method — one ingredient and one step per line. Add the finished code to the list in preps.js or send it to me with “Add this preparation”.",
-        }
-    };
-    /* ===================== край на редактируемата част ===================== */
-
-    let L="bg";try{L=localStorage.getItem("lang")||"bg"}catch(e){}
-    const t=k=>I[L][k]??I.bg[k]??k,$=s=>document.querySelector(s),now=new Date().getMonth()+1;
-    const mon=m=>new Date(2026,m-1,1).toLocaleDateString(L==="bg"?"bg-BG":"en-GB",{month:"short"});
-    const pad=n=>String(n).padStart(2,"0");
-    const range=a=>a.length?mon(Math.min(...a))+"–"+mon(Math.max(...a)):"—";
-    const card=(p,i)=>{const c=p[L];return `<article class="card" data-q="${(p.bg.name+" "+p.en.name+" "+p.latin+" "+p.drug).toLowerCase()}"><div class="meta"><span>№ ${pad(i+1)}</span><span>${p.family}</span></div><h3>${c.name}</h3><p class="lat">${p.latin}</p><dl><dt>${t("drug")}</dt><dd><i>${p.drug}</i></dd><dt>${t("part")}</dt><dd>${c.part}</dd><dt>${t("compounds")}</dt><dd>${c.compounds}</dd>${c.use?`<dt>${t("use")}</dt><dd>${c.use}</dd>`:""}<dt>${t("season")}</dt><dd>${range(p.months)}</dd></dl><p>${c.desc}</p></article>`};
-    const cards=list=>`<div class="grid">${list.map(p=>card(p,HERBS.indexOf(p))).join("")}</div>`;
-    const plant=`<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="var(--teal)" fill-opacity=".16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M100 252C98 190 104 120 100 30"/><path d="M100 205C70 205 48 188 40 160C70 160 94 176 100 205Z"/><path d="M100 175C130 175 152 158 160 130C130 130 106 146 100 175Z"/><path d="M100 135C74 133 56 118 50 94C76 96 96 110 100 135Z"/><path d="M100 100C124 98 140 84 146 62C122 64 104 76 100 100Z"/><path d="M100 60C88 48 90 28 100 12C110 28 112 48 100 60Z"/></g></svg>`;
-
-    const R={
-        home(){const live=HERBS.filter(p=>p.months.includes(now));
-            return `<section class="hero"><div><h1>${L==="bg"?"Хербариум":"Herbarium"}</h1><p class="lead">${t("lead")}</p><a class="btn" href="#herbs">${t("browse")}</a></div>
-  <div class="plate">${plant}<p>${HERBS[0].latin}</p></div></section>
-  <h2>${live.length?t("now"):t("feat")}</h2>${cards((live.length?live:HERBS).slice(0,3))}`},
-        herbs(){return `<h1>${t("herbs")}</h1><p class="lead">${HERBS.length} ${t("count")}</p>
-  <input id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}">${cards(HERBS)}<p id="none" hidden>${t("none")}</p>`},
-        seasonal(){const live=HERBS.filter(p=>p.months.includes(now)),M=[1,2,3,4,5,6,7,8,9,10,11,12];
-            return `<h1>${t("seasonal")}</h1><p class="lead">${t("calP")}</p>
-  <h2 style="margin-top:8px">${t("now")}</h2>${live.length?cards(live):`<p>${t("noneNow")}</p>`}
-  <h2>${t("calH")}</h2><div class="cal"><table><thead><tr><th></th>${M.map(m=>`<th class="${m===now?"now":""}">${mon(m)}</th>`).join("")}</tr></thead><tbody>
-  ${HERBS.map(p=>`<tr><td>${p[L].name}</td>${M.map(m=>`<td class="${p.months.includes(m)?"on":""} ${m===now?"now":""}">${p.months.includes(m)?"●":""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`},
-        about(){const n=SITE.person[L];
-            return `<section class="hero"><div><h1>${n}</h1><p class="lat" style="font-size:24px;margin-top:14px">${SITE.role[L]}</p>${SITE.bio[L].map(b=>`<p class="lead" style="margin:16px 0">${b}</p>`).join("")}</div>
-  <div class="plate"><div class="mono">${n.split(" ").map(w=>w[0]).join("")}</div><p>${L==="bg"?"Хербариум":"Herbarium"}</p></div></section><h2>${t("canH")}</h2><p class="lead" style="margin:0 0 24px">${t("canP")}</p><div class="grid">${SITE.dirs.map((d,i)=>`<div class="card${i?"":" hl"}"><h3 style="font-size:26px">${d[L].t}</h3><p class="sub">${d[L].d}</p></div>`).join("")}</div><div style="margin-top:36px">${SITE.make.map(m=>`<div class="row"><h3>${m[L].t}</h3><p>${m[L].d}</p></div>`).join("")}</div>`},
-        make(){return `<h1>${t("make")}</h1><p class="lead">${t("makeP")}</p><input id="q" type="search" placeholder="${t("searchMake")}" aria-label="${t("searchMake")}"><div class="grid">${PREPS.map((m,i)=>{const c=m[L],p=HERBS.find(x=>x.drug===m.drug),q=[m.drug,p&&p.latin,p&&p.bg.name,p&&p.en.name,...["bg","en"].flatMap(l=>[m[l].name,...m[l].need,...m[l].steps,m[l].note])].filter(Boolean).join(" ").toLowerCase().replace(/"/g,"&quot;");return `<article class="card" data-q="${q}"><div class="meta"><span>№ ${pad(i+1)}</span><span>${m.drug}</span></div><h3>${t("makeOf")} ${c.name}</h3>${p?`<p class="lat">${p[L].name} — ${p.latin}</p>`:""}<p class="k">${t("needK")}</p><ul>${c.need.map(x=>`<li>${x}</li>`).join("")}</ul><p class="k">${t("stepsK")}</p><ol>${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol><p>${c.note}</p></article>`}).join("")}</div><p id="none" hidden>${t("noneMake")}</p><p class="sub" style="margin-top:28px">${t("prepNote")}</p>`},
-        add(){return `<h1>${t("add")}</h1><p class="lead">${t("addP")}</p>
-  <ol><li>${t("s1")}</li><li>${t("s2")}</li><li>${t("s3")}</li></ol><p>${t("rm")}</p>
-  <div class="form">${FIELDS.map(f=>`<label>${f[L==="bg"?1:2]}<input data-k="${f[0]}" value="${(draft[f[0]]||"").replace(/"/g,"&quot;")}"></label>`).join("")}</div>
-  <p class="lat" style="margin:0 0 8px">${t("mons")}</p><div class="months">${[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<label><input type="checkbox" data-m="${m}"${draft.months.includes(m)?" checked":""}>${mon(m)}</label>`).join("")}</div>
-  <h2 style="margin-top:8px">${t("code")}</h2><textarea id="out" rows="9" readonly></textarea><button class="btn" id="cp" style="border:0;cursor:pointer">${t("copy")}</button>
-  <h2>${t("prev")}</h2><div class="grid" id="pv"></div>
-  <h2 style="margin-top:72px">${t('addMake')}</h2><p class="lead">${t('addMakeP')}</p>
-  <div class="form">${FIELDS2.map(f=>`<label>${f[L==='bg'?1:2]}${f[3]?`<textarea data-j="${f[0]}" rows="4">${(draft2[f[0]]||'').replace(/</g,'&lt;')}</textarea>`:`<input data-j="${f[0]}" value="${(draft2[f[0]]||'').replace(/"/g,'&quot;')}">`}</label>`).join('')}</div>
-  <h2 style="margin-top:8px">${t('code')}</h2><textarea id="out2" rows="9" readonly></textarea><button class="btn" id="cp2" style="border:0;cursor:pointer">${t('copy')}</button>
-  <h2>${t('prev')}</h2><div class="grid" id="pv2"></div>`},
-  contact(){return `<h1>${t("contact")}</h1><p class="lead">${t("contactP")}</p>
-  <p class="big"><a href="mailto:${SITE.email}" style="color:inherit">${SITE.email}</a></p><p><a class="btn" href="mailto:${SITE.email}">${t("write")}</a></p>
-  ${SITE.social.length?`<h2>${t("follow")}</h2><p>${SITE.social.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" style="color:var(--green);margin-right:18px">${s.name}</a>`).join("")}</p>`:""}`}
-    };
-    const draft={months:[]};
-    const FIELDS=[["latin","Латинско название","Latin name"],["drug","Дрога (латински)","Drug (Latin)"],["family","Семейство","Family"],["nameBg","Име (български)","Name (Bulgarian)"],["nameEn","Име (английски)","Name (English)"],["partBg","Част (български)","Part used (Bulgarian)"],["partEn","Част (английски)","Part used (English)"],["compBg","Съставки (български)","Constituents (Bulgarian)"],["compEn","Съставки (английски)","Constituents (English)"],["useBg","Използва се за (български)","Used for (Bulgarian)"],["useEn","Използва се за (английски)","Used for (English)"],["descBg","Описание (български)","Description (Bulgarian)"],["descEn","Описание (английски)","Description (English)"]];
-    function bindAdd(){
-        const J=JSON.stringify,d=draft,out=$("#out");
-        const upd=()=>{const m=d.months.slice().sort((a,b)=>a-b),v=k=>d[k]||"";
-            const p={latin:v("latin"),drug:v("drug"),family:v("family"),months:m,bg:{name:v("nameBg"),part:v("partBg"),compounds:v("compBg"),use:v("useBg"),desc:v("descBg")},en:{name:v("nameEn"),part:v("partEn"),compounds:v("compEn"),use:v("useEn"),desc:v("descEn")}};
-            const o=x=>`name:${J(x.name)},part:${J(x.part)},compounds:${J(x.compounds)},use:${J(x.use)},desc:${J(x.desc)}`;
-            out.value=` {latin:${J(p.latin)},drug:${J(p.drug)},family:${J(p.family)},months:[${m}],\n  bg:{${o(p.bg)}},\n  en:{${o(p.en)}}},`;
-            $("#pv").innerHTML=card(p,HERBS.length)};
-        document.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{d[i.dataset.k]=i.value;upd()});
-        document.querySelectorAll("[data-m]").forEach(i=>i.onchange=()=>{const m=+i.dataset.m;d.months=d.months.filter(x=>x!==m);if(i.checked)d.months.push(m);upd()});
-        $("#cp").onclick=e=>{out.select();try{navigator.clipboard.writeText(out.value)}catch(x){document.execCommand("copy")}e.target.textContent=t("copied");setTimeout(()=>e.target.textContent=t("copy"),1800)};
-        upd();bindPrep();
-    }
-
-    const draft2={};
-    const FIELDS2=[
-        ['drug','Дрога (латинско име, както в билка)','Drug (Latin name, as in the herb)'],
-        ['nameBg','Име на методиката (български)','Method name (Bulgarian)'],
-        ['nameEn','Име на методиката (английски)','Method name (English)'],
-        ['needBg','Необходимо (български), по един ред','You need (Bulgarian), one per line',1],
-        ['needEn','Необходимо (английски), по един ред','You need (English), one per line',1],
-        ['stepsBg','Стъпки (български), по един ред','Steps (Bulgarian), one per line',1],
-        ['stepsEn','Стъпки (английски), по един ред','Steps (English), one per line',1],
-        ['noteBg','Бележка (български)','Note (Bulgarian)'],
-        ['noteEn','Бележка (английски)','Note (English)']];
-    const prepCard=(m,i)=>{const c=m[L],p=HERBS.find(x=>x.drug===m.drug);return `<article class="card"><div class="meta"><span>№ ${pad(i+1)}</span><span>${m.drug}</span></div><h3>${t('makeOf')} ${c.name}</h3>${p?`<p class="lat">${p[L].name} — ${p.latin}</p>`:''}<p class="k">${t('needK')}</p><ul>${c.need.map(x=>`<li>${x}</li>`).join('')}</ul><p class="k">${t('stepsK')}</p><ol>${c.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p>${c.note}</p></article>`};
-    function bindPrep(){
-        const J=JSON.stringify,d=draft2,out=$('#out2'),v=k=>(d[k]||'').trim(),ls=k=>(d[k]||'').split('\n').map(x=>x.trim()).filter(Boolean);
-        const upd=()=>{const o=s=>({name:v('name'+s),need:ls('need'+s),steps:ls('steps'+s),note:v('note'+s)}),m={drug:v('drug'),bg:o('Bg'),en:o('En')};
-            const f=x=>`name:${J(x.name)},need:${J(x.need)},steps:${J(x.steps)},note:${J(x.note)}`;
-            out.value=` {drug:${J(m.drug)},\n  bg:{${f(m.bg)}},\n  en:{${f(m.en)}}},`;
-            $('#pv2').innerHTML=prepCard(m,PREPS.length)};
-        document.querySelectorAll('[data-j]').forEach(i=>i.oninput=()=>{d[i.dataset.j]=i.value;upd()});
-        $('#cp2').onclick=e=>{out.select();try{navigator.clipboard.writeText(out.value)}catch(x){document.execCommand('copy')}e.target.textContent=t('copied');setTimeout(()=>e.target.textContent=t('copy'),1800)};
-        upd();
-    }
-
-    function render(){
-        const k=(location.hash||"#home").slice(1),pg=R[k]?k:"home",name=L==="bg"?"Хербариум":"Herbarium";
-        $("#brand").textContent=name;
-        $("#nav").innerHTML=["home","herbs","seasonal","make","about","contact"].map(p=>`<a href="#${p}" class="${p===pg?"on":""}">${t(p)}</a>`).join("")+`<a href="experiments.html">${L==="bg"?"Експерименти":"Experiments"}</a>`;
-        document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
-        $("#app").innerHTML=R[pg]();
-        $("#foot").innerHTML=`<p>© ${new Date().getFullYear()} ${name}</p><p>${t("foot")}</p><p><a href="#add" style="color:var(--teal)">${t("add")}</a></p>`;
-        document.documentElement.lang=L;document.title=name+" — "+t(pg);if(pg==="add")bindAdd();
-        const q=$("#q");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;
-            document.querySelectorAll(".card").forEach(c=>{const h=!c.dataset.q.includes(v);c.hidden=h;if(!h)n++});$("#none").hidden=n>0};
-    }
-    document.querySelector(".lang").onclick=e=>{const l=e.target.dataset.l;if(!l)return;L=l;try{localStorage.setItem("lang",l)}catch(x){}render()};
-    addEventListener("hashchange",()=>{render();scrollTo(0,0)});
-    render();
+/* Езикът се пази под същия ключ "lang", който ползват и двата сайта. */
+let L="bg";try{L=localStorage.getItem("lang")||"bg"}catch(e){}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.title=l==="bg"?"Хербариум и Botanarium":"Herbarium and Botanarium";
+  document.querySelectorAll("[data-bg][data-en]").forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+}
+document.querySelector(".lang").addEventListener("click",e=>{
+  const l=e.target.dataset.l;if(!l)return;
+  setLang(l);try{localStorage.setItem("lang",l)}catch(x){}
+});
+setLang(L);
 </script>
 </body>
 </html>
