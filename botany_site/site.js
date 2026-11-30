@@ -2,11 +2,7 @@
    ✎ РЕДАКТИРАЙТЕ ТУК / EDIT HERE  (общи данни за всички страници)
    ===================================================================== */
 const SITE={
-  email:"hello@botanarium.example",
-  social:[{name:"Instagram",url:"https://instagram.com/"}],
-  person:{bg:"Якуб Златанов",en:"Yaqub Zlatanov"},
-  initials:{bg:"ЯЗ",en:"YZ"},
-  role:{bg:"Студент по фармация, Софийски университет „Св. Климент Охридски“",en:"Pharmacy student, Sofia University “St. Kliment Ohridski”"},
+  email:PROFILE.email,social:PROFILE.social,person:PROFILE.person,initials:PROFILE.initials,role:PROFILE.role,   // споделено с Хербариум: ../database/profile.js
   bio:{
     bg:["Botanarium е личен проект, в който събирам растения, опити и знания за ботаниката — от систематиката и строежа до отглеждането.","Целта е ясен и полезен справочник, който расте заедно с мен."],
     en:["Botanarium is a personal project where I collect plants, experiments and botanical knowledge — from taxonomy and structure to cultivation.","The aim is a clear, useful reference that grows along with me."]},
@@ -23,8 +19,8 @@ const I={
  en:{home:"Home",experiments:"Experiments",plants:"Plant Database",articles:"Articles",cultivation:"Cultivation",about:"About me",contacts:"Contacts",search:"Search…",none:"No results.",open:"Open →",back:"← Back",family:"Family",habitat:"Habitat",time:"Time",level:"Level",light:"Light",water:"Water",soil:"Soil",season:"Season",steps:"Steps",tip:"Tip",lead:"Plants, experiments and knowledge — in one place.",browse:"Browse the plant database",mail:"Email",social:"Social media",plate:"Botanical plate",interests:"Focus areas",hExp:"Plant experiments, step by step.",hPl:"A reference of plant species.",hArt:"Short articles on botany.",hCul:"How to grow plants.",rights:"All rights reserved."}};
 const NAV=[["index","home"],["experiments","experiments"],["plant_database","plants"],["articles","articles"],["cultivation","cultivation"],["about_me","about"],["contacts","contacts"]];
 const t=k=>I[L][k],$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
-Object.assign(I.bg,{tag:"Растения · опити · знания",sections:"Разделите",results:"резултата"});
-Object.assign(I.en,{tag:"Plants · experiments · knowledge",sections:"Sections",results:"results"});
+Object.assign(I.bg,{hub:"← Всички сайтове",tag:"Растения · опити · знания",sections:"Разделите",results:"резултата"});
+Object.assign(I.en,{hub:"← All sites",tag:"Plants · experiments · knowledge",sections:"Sections",results:"results"});
 const leaf=`<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="var(--sage)" fill-opacity=".35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M100 252C92 200 112 150 100 70"/><ellipse cx="70" cy="200" rx="34" ry="13" transform="rotate(-30 70 200)"/><ellipse cx="132" cy="168" rx="34" ry="13" transform="rotate(30 132 168)"/><ellipse cx="72" cy="132" rx="30" ry="12" transform="rotate(-35 72 132)"/><ellipse cx="128" cy="102" rx="28" ry="11" transform="rotate(32 128 102)"/><circle cx="100" cy="52" r="16"/><path fill="none" d="M100 36V20M88 44L76 34M112 44L124 34"/></g></svg>`;
 const head=(k,h)=>`<div class="eyebrow">${pad(NAV.findIndex(n=>n[1]===k)+1)} / ${pad(NAV.length)}</div><h1>${t(k)}</h1>${h?`<p class="lead">${t(h)}</p>`:""}`;
 /* списък с търсачка: items = масив, fn(item,i) връща <article class="card" data-q="..."> */
@@ -37,7 +33,7 @@ const R={
 };
 function render(){
   document.documentElement.lang=L;document.title=(P==="index"?"":t(NAV.find(n=>n[0]===P)?.[1]||"home")+" · ")+"Botanarium";
-  $("#hd").innerHTML=`<div class="wrap mast"><a class="brand" href="${B}index.html">${leaf}<span>Botanarium<small>${t("tag")}</small></span></a><div class="lang"><button data-lang="bg" aria-pressed="${L==="bg"}">БГ</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div></div>`;
+  $("#hd").innerHTML=`<div class="wrap mast"><a class="brand" href="${B}index.html">${leaf}<span>Botanarium<small>${t("tag")}</small></span></a><div class="tools"><a class="hub" href="${B}../index.html">${t("hub")}</a><div class="lang"><button data-lang="bg" aria-pressed="${L==="bg"}">БГ</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div></div></div>`;
   $("#nv").innerHTML=`<div class="wrap">${NAV.map(([f,k])=>`<a href="${B}${f}.html" class="${f===P?"on":""}">${t(k)}</a>`).join("")}</div>`;
   $("#foot").innerHTML=`<div class="wrap"><b>Botanarium</b><span>© 2026 — ${t("rights")}</span><span>${SITE.email}</span></div>`;
   const page=R[{index:"home",about_me:"about",plant_database:"plants"}[P]||P];if(page)$("#app").innerHTML=page();
