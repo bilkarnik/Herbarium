@@ -62,17 +62,20 @@
         .card ul,.card ol{padding-left:18px;margin:0 0 12px;font-size:14px}.card li{margin:3px 0}.k{font-size:13px;font-weight:600;color:var(--teal);margin:12px 0 4px}
         .form textarea{margin:4px 0 0;width:100%;font:14px/1.5 Inter,sans-serif;color:var(--ink)}
         @media(max-width:720px){.hero{grid-template-columns:1fr;gap:28px}.plate{max-width:280px}.row{grid-template-columns:1fr}}
-    </style>
+    .hub{font-size:13px;color:var(--teal);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:5px 10px}.hub:hover{border-color:var(--teal)}
+</style>
 <link rel="icon" href="icon.ico">
 </head>
 <body>
 <header><div class="bar">
     <a class="brand" href="#home" id="brand"></a><nav id="nav"></nav>
+<a class="hub" id="hub" href="../index.html">← Всички сайтове</a>
     <div class="lang"><button data-l="bg">БГ</button> <button data-l="en">EN</button></div>
 </div></header>
 <main id="app"></main>
 <footer id="foot"></footer>
-<script src="herbs.js"></script>
+<script src="../database/profile.js"></script>
+<script src="../database/plants.js"></script>
 <script src="preps.js"></script>
 <script>
     /* =====================================================================
@@ -81,10 +84,7 @@
        В този файл са личните данни (SITE) и текстовете на сайта (I).
        ===================================================================== */
     const SITE={
-        email:"bilkarnik.contact@gmail.com",
-        social:[{name:"Instagram",url:"https://instagram.com/"}],
-        person:{bg:"Якуб Златанов",en:"Yaqub Zlatanov"},
-        role:{bg:"Студент по фармация, Софийски университет „Св. Климент Охридски“",en:"Pharmacy student, Sofia University “St. Kliment Ohridski”"},
+        email:PROFILE.email,social:PROFILE.social,person:PROFILE.person,role:PROFILE.role,   // споделено с Botanarium: database/profile.js
         bio:{
             bg:["Хербариум е личен проект, в който събирам и подреждам знания за лекарствените растения и техните суровини — от латинското название и използваната част до активните съставки и времето за беритба.","Целта е да бъде ясен и полезен справочник по фармакогнозия."],
             en:["Herbarium is a personal project where I collect and organise knowledge about medicinal plants and their drugs — from the Latin name and the part used to the active constituents and harvest time.","The aim is a clear, useful pharmacognosy reference."]},
@@ -102,7 +102,10 @@
             {bg:{t:"Други форми",d:"Течни сапунени форми, козметични гелове, глицеринови разтвори."},en:{t:"Other forms",d:"Liquid soap forms, cosmetic gels, glycerin solutions."}},
             {bg:{t:"Водни разтвори и ароматни продукти",d:"Ароматизирани водни разтвори (eau de parfum, eau de toilette, parfum), глицеринови смеси, прости козметични смеси."},en:{t:"Aqueous solutions and fragrance products",d:"Aromatised aqueous solutions (eau de parfum, eau de toilette, parfum), glycerin mixtures, simple cosmetic mixtures."}}]
     };
-    const HERBS=window.HERBARIUM_HERBS||[];   // данните са в herbs.js
+    const splitLatin=s=>{const w=s.trim().split(/\s+/),n=w[1]==="×"?3:2;return [w.slice(0,n).join(" "),w.slice(n).join(" ")]};
+    // Билките идват от общата база database/plants.js (записите с блок "herbarium")
+    const HERBS=(window.PLANT_DB||[]).filter(p=>p.herbarium).map(p=>{const h=p.herbarium,f=l=>({name:(h.name||p.name)[l],part:h.part[l],compounds:h.compounds[l],use:h.use?h.use[l]:"",desc:h.desc[l]});
+        return {latin:p.latin+(p.author?" "+p.author:""),drug:h.drug,family:p.family,months:h.months,bg:f("bg"),en:f("en")}});
 
     const PREPS=window.HERBARIUM_PREPS||[];   // данните са в preps.js
     const I={
@@ -117,9 +120,9 @@
             canH:"Какво мога да правя",canP:"Лабораторията ми е насочена към три направления и обхваща следните работи.",
             add:"Добави билка или правене",addP:"Помощник за добавяне на нови билки и цветя в каталога — без да пишете код.",
             s1:"Попълнете полетата и отметнете месеците на беритба. Образецът се показва на живо най-отдолу.",s2:"Натиснете „Копирай кода“.",
-            s3:"Изпратете ми копирания код в чата с думите „Добави тази билка“. Ако редактирате файла сами, поставете кода в списъка в herbs.js, преди затварящата скоба ].",
+            s3:"Изпратете ми копирания код в чата с думите „Добави тази билка“. Ако редактирате файла сами, поставете кода в списъка в database/plants.js, преди затварящата скоба ].",
             rm:"За премахване или промяна: напишете ми например „Махни Мента“ или „Смени сезона на Лайка“ — или изтрийте целия блок на билката във файла.",
-            mons:"Месеци на беритба",code:"Готов код",copy:"Копирай кода",copied:"Копирано",prev:"Преглед",use:"Използва се за",
+            mons:"Месеци на беритба",code:"Готов код",copy:"Копирай кода",copied:"Копирано",prev:"Преглед",use:"Използва се за",hub:"← Всички сайтове",
             make:"Правене",makeOf:"Правене на",makeP:"Стъпка по стъпка: как се приготвят препарати от дрогите в каталога.",needK:"Необходимо",stepsK:"Стъпки",
             prepNote:"Методиките са примерни и с учебна цел. Спазвайте лабораторните правила и носете предпазни очила.",
             addMake:"Добави правене",addMakeP:"Попълнете полетата за нова методика — всяка съставка и всяка стъпка на нов ред. Готовият код добавете в списъка в preps.js или ми го пратете с „Добави това правене“."},
@@ -134,9 +137,9 @@
             canH:"What I can make",canP:"My lab covers three focus areas and the following kinds of work.",
             add:"Add a herb or a making",addP:"A helper for adding new herbs and flowers to the catalogue — no coding needed.",
             s1:"Fill in the fields and tick the harvest months. The specimen appears live at the bottom.",s2:"Press “Copy code”.",
-            s3:"Send me the copied code in the chat with the words “Add this herb”. If you edit the file yourself, paste the code into the list in herbs.js, before the closing bracket ].",
+            s3:"Send me the copied code in the chat with the words “Add this herb”. If you edit the file yourself, paste the code into the list in database/plants.js, before the closing bracket ].",
             rm:"To remove or change one: tell me, for example, “Remove Peppermint” or “Change the season of Chamomile” — or delete the herb’s whole block in the file.",
-            mons:"Harvest months",code:"Ready code",copy:"Copy code",copied:"Copied",prev:"Preview",use:"Used for",
+            mons:"Harvest months",code:"Ready code",copy:"Copy code",copied:"Copied",prev:"Preview",use:"Used for",hub:"← All sites",
             make:"Making",makeOf:"Making",makeP:"Step by step: how to prepare herbs from the drugs in the catalogue.",needK:"You need",stepsK:"Steps",
             prepNote:"The methods are examples for study purposes. Follow lab rules and wear safety glasses.",
             addMake:"Add a preparation",addMakeP:"Fill in the fields for a new method — one ingredient and one step per line. Add the finished code to the list in preps.js or send it to me with “Add this preparation”.",
@@ -184,13 +187,14 @@
   ${SITE.social.length?`<h2>${t("follow")}</h2><p>${SITE.social.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" style="color:var(--green);margin-right:18px">${s.name}</a>`).join("")}</p>`:""}`}
     };
     const draft={months:[]};
-    const FIELDS=[["latin","Латинско название","Latin name"],["drug","Дрога (латински)","Drug (Latin)"],["family","Семейство","Family"],["nameBg","Име (български)","Name (Bulgarian)"],["nameEn","Име (английски)","Name (English)"],["partBg","Част (български)","Part used (Bulgarian)"],["partEn","Част (английски)","Part used (English)"],["compBg","Съставки (български)","Constituents (Bulgarian)"],["compEn","Съставки (английски)","Constituents (English)"],["useBg","Използва се за (български)","Used for (Bulgarian)"],["useEn","Използва се за (английски)","Used for (English)"],["descBg","Описание (български)","Description (Bulgarian)"],["descEn","Описание (английски)","Description (English)"]];
+    const FIELDS=[["latin","Латинско название","Latin name"],["drug","Дрога (латински)","Drug (Latin)"],["family","Семейство","Family"],["nameBg","Име (български)","Name (Bulgarian)"],["nameEn","Име (английски)","Name (English)"],["partBg","Част (български)","Part used (Bulgarian)"],["partEn","Част (английски)","Part used (English)"],["compBg","Съставки (български)","Constituents (Bulgarian)"],["compEn","Съставки (английски)","Constituents (English)"],["useBg","Използва се за (български)","Used for (Bulgarian)"],["useEn","Използва се за (английски)","Used for (English)"],["descBg","Описание (български)","Description (Bulgarian)"],["descEn","Описание (английски)","Description (English)"],["habBg","Местообитание (български), по желание — за Botanarium","Habitat (Bulgarian), optional — for Botanarium"],["habEn","Местообитание (английски), по желание","Habitat (English), optional"]];
     function bindAdd(){
         const J=JSON.stringify,d=draft,out=$("#out");
         const upd=()=>{const m=d.months.slice().sort((a,b)=>a-b),v=k=>d[k]||"";
             const p={latin:v("latin"),drug:v("drug"),family:v("family"),months:m,bg:{name:v("nameBg"),part:v("partBg"),compounds:v("compBg"),use:v("useBg"),desc:v("descBg")},en:{name:v("nameEn"),part:v("partEn"),compounds:v("compEn"),use:v("useEn"),desc:v("descEn")}};
             const o=x=>`name:${J(x.name)},part:${J(x.part)},compounds:${J(x.compounds)},use:${J(x.use)},desc:${J(x.desc)}`;
-            out.value=` {latin:${J(p.latin)},drug:${J(p.drug)},family:${J(p.family)},months:[${m}],\n  bg:{${o(p.bg)}},\n  en:{${o(p.en)}}},`;
+            const sp=splitLatin(p.latin),slug=sp[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),w=k=>`{bg:${J(p.bg[k])},en:${J(p.en[k])}}`;
+            out.value=` {id:${J(slug)},latin:${J(sp[0])},${sp[1]?`author:${J(sp[1])},`:""}family:${J(p.family)},\n  name:${w("name")},\n  herbarium:{drug:${J(p.drug)},months:[${m}],part:${w("part")},compounds:${w("compounds")},use:${w("use")},desc:${w("desc")}}${v("habBg")||v("habEn")?`,\n  botanarium:{habitat:{bg:${J(v("habBg"))},en:${J(v("habEn"))}}}`:""}},`;
             $("#pv").innerHTML=card(p,HERBS.length)};
         document.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{d[i.dataset.k]=i.value;upd()});
         document.querySelectorAll("[data-m]").forEach(i=>i.onchange=()=>{const m=+i.dataset.m;d.months=d.months.filter(x=>x!==m);if(i.checked)d.months.push(m);upd()});
@@ -223,7 +227,7 @@
 
     function render(){
         const k=(location.hash||"#home").slice(1),pg=R[k]?k:"home",name=L==="bg"?"Хербариум":"Herbarium";
-        $("#brand").textContent=name;
+        $("#brand").textContent=name;$("#hub").textContent=t("hub");
         $("#nav").innerHTML=["home","herbs","seasonal","make","about","contact"].map(p=>`<a href="#${p}" class="${p===pg?"on":""}">${t(p)}</a>`).join("")+`<a href="experiments.html">${L==="bg"?"Експерименти":"Experiments"}</a>`;
         document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
         $("#app").innerHTML=R[pg]();
