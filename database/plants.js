@@ -41,7 +41,7 @@ window.PLANT_DB = [
    compounds:{bg:"тритерпенови сапонини, каротеноиди, флавоноиди",en:"triterpene saponins, carotenoids, flavonoids"},
    use:{bg:"традиционно външно при дребни рани и кожни дразнения",en:"traditionally, externally, for minor wounds and skin irritation"},
    desc:{bg:"Цветните кошнички се берат на няколко пъти през лятото.",en:"The flower heads are picked several times during the summer."}},
-  botanarium:{name:{bg:"Лечебен невен",en:"Pot marigold"},
+  botanarium:{name:{bg:"Лечебен невен",en:"Calendula"},
    habitat:{bg:"Градини и култивирани площи.",en:"Gardens and cultivated land."},
    desc:{bg:"Едногодишно растение с оранжеви до жълти кошнички, цъфтящо от късна пролет до есента.",en:"Annual with orange-to-yellow flower heads, blooming from late spring to autumn."}}},
  {id:"tilia-cordata",latin:"Tilia cordata",author:"Mill.",family:"Malvaceae",
